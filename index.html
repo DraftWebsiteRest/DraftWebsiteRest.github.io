@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHO & CO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="jp-text">Nhà hàng</div>
+            <div class="logo">PHO & CO</div>
+            <div class="subtitle">RESTAURANT & BAR</div>
+        </div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div><div></div><div></div>
+        </div>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">EVENTS</a></li>
+            <li><a href="#">MENU</a></li>
+            <li><a href="#">GALERIE</a></li>
+            <li><a href="#">KARRIERE</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO IMAGE -->
+    <div class="hero-image-container">
+       <img src="https://i.pinimg.com/1200x/a2/42/d2/a242d2eef78940a1ea3f070e38f10ad1.jpg" alt="Restaurant Hero" class="hero-image">
+       <div class="hero-overlay fade-in-up">
+           <h1>PHO & CO DORTMUND</h1>
+           <button class="hero-btn">RESERVIEREN</button>
+       </div>
+    </div>
+
+    <!-- TWO-COLUMN SECTION -->
+    <div class="two-column-section fade-in-up">
+        <!-- Left: Image -->
+        <div class="column image-column">
+            <img src="https://i.pinimg.com/736x/af/4c/96/af4c96a9a88ff1f3e1ecbddf9bba2c05.jpg" alt="Dish" class="small-image">
+        </div>
+        
+        <!-- Right: Text -->
+        <div class="column text-column">
+            <h2>Essen ganz neu erleben</h2>
+            <p>
+                PHO & CO bietet authentische vietnamesische Küche im herzen Nordrhein-Westfalens. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+        </div>
+    </div>
+
+    <!-- Centered MENU Heading -->
+    <h2 class="menu-heading fade-in-up">MENU</h2>
+
+    <!-- MENU BUTTONS -->
+    <div class="menu-buttons fade-in-up">
+        <button class="tab-btn active" data-tab="sushi">Sushi</button>
+        <button class="tab-btn" data-tab="foods">Foods</button>
+        <button class="tab-btn" data-tab="drinks">Drinks</button>
+    </div>
+
+    <!-- MENU CONTENT -->
+    <div class="menu-content">
+        <!-- Sushi -->
+        <div id="sushi" class="tab-content active">
+            <div class="menu-grid">
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Salmon Nigiri</h3>
+                            <p class="desc">Fresh salmon over seasoned rice.</p>
+                        </div>
+                        <span class="price">$12</span>
+                    </div>
+                </div>
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Tuna Roll</h3>
+                            <p class="desc">Tuna wrapped with nori and rice.</p>
+                        </div>
+                        <span class="price">$15</span>
+                    </div>
+                </div>
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Chicken Soup</h3>
+                            <p class="desc">Warm soup.</p>
+                        </div>
+                        <span class="price">$15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foods -->
+        <div id="foods" class="tab-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Beef Pho</h3>
+                            <p class="desc">Traditional Vietnamese noodle soup with beef.</p>
+                        </div>
+                        <span class="price">$18</span>
+                    </div>
+                </div>
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Spring Rolls</h3>
+                            <p class="desc">Crispy rolls with vegetables and shrimp.</p>
+                        </div>
+                        <span class="price">$14</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div id="drinks" class="tab-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Green Tea</h3>
+                            <p class="desc">Refreshing hot green tea.</p>
+                        </div>
+                        <span class="price">$5</span>
+                    </div>
+                </div>
+                <div class="menu-item fade-in-up">
+                    <div class="item-header">
+                        <div class="item-title-desc">
+                            <h3>Mango Smoothie</h3>
+                            <p class="desc">Sweet and creamy mango smoothie.</p>
+                        </div>
+                        <span class="price">$6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        const faders = document.querySelectorAll('.fade-in-up');
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
+</body>
+</html>
